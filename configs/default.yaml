@@ -1,0 +1,17 @@
+# duoref 기본 설정
+# 키 값은 여기 저장하지 않는다. env_file 경로의 dotenv에서 로딩한다.
+
+env_file: .env                     # 저장소 루트 기준 상대경로 (환경변수가 이미 있으면 우선)
+
+# Claude 백엔드: cli(claude -p, 구독) | api(anthropic SDK, ANTHROPIC_API_KEY 필요)
+claude_backend: cli
+claude_cli_timeout: 1800           # 초
+claude_api_model: claude-opus-4-1  # api 백엔드 전환 시 최신 모델 확인
+
+# Gemini (심층 리뷰)
+# pro는 유료 티어 필요. 키의 프로젝트에 결제 연결 후 사용 (가용성 확인: scripts/probe_models.py)
+# 무료 티어로 임시 운용 시: gemini-3-flash-preview
+gemini_model: gemini-3.1-pro-preview
+gemini_temperature: 0.2
+
+max_rounds: 3
